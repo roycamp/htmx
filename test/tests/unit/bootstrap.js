@@ -197,6 +197,8 @@ describe('bootstrap unit tests', function() {
             'onLoad',
             'parseInterval',
             'process',
+            'registerTransport',
+            'unregisterTransport',
             'swap',
             'takeClass',
             'timeout',

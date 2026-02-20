@@ -261,6 +261,7 @@ context" object that holds information regarding the request that is going to be
     push,           // hx-push-url value
     replace,        // hx-replace-url value
     transition,     // Whether to use view transitions
+    fetch,          // Optional fetch-compatible transport override
     request:
     {
         validate,     // Whether to validate the form
@@ -278,6 +279,24 @@ context" object that holds information regarding the request that is going to be
 ```
 
 Note that calling `evt.preventDefault()` in this event will cancel the request.
+
+htmx uses `ctx.fetch` to issue requests. By default this resolves to `window.fetch`. You can override it per request
+in `htmx:config:request` to route requests to any source that returns a standard `Response` (for example
+WebAssembly, Electron/Tauri IPC, testing, or hybrid routing):
+
+```js
+document.body.addEventListener('htmx:config:request', (evt) => {
+  const ctx = evt.detail.ctx
+  if (!ctx.request.action.startsWith('/wasm/')) return
+  ctx.fetch = async (url, init) => new Response(await sendToWasm(url, init), {
+    status: 200,
+    headers: {'Content-Type': 'text/html'}
+  })
+});
+```
+
+For declarative transport selection, see [`hx-transport`](@/attributes/hx-transport.md), which uses this same
+mechanism under the hood.
 
 ### Triggering Requests {#triggers}
 

@@ -40,6 +40,8 @@ export interface Htmx {
   onLoad(callback: (elt: Element) => void): void;
   process(elt: Element): void;
   registerExtension(name: string, ext: any): boolean;
+  registerTransport(name: string, transport: (url: string, options: RequestInit) => Response | Promise<Response>): boolean;
+  unregisterTransport(name: string): boolean;
   trigger(elt: Element | string, event: string, detail?: any): boolean;
   timeout(ms: number): Promise<void>;
   parseInterval(str: string): number;

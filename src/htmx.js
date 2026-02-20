@@ -61,6 +61,7 @@ var htmx = (() => {
         __extMethods = new Map();
         __approvedExt = '';
         __registeredExt = new Set();
+        __transports = new Map();
         #internalAPI;
         #actionSelector
         #boostSelector = "a,form";
@@ -151,6 +152,19 @@ var htmx = (() => {
             Object.entries(extension).forEach(([key, value]) => {
                 if(!this.__extMethods.get(key)?.push(value)) this.__extMethods.set(key, [value]);
             });
+        }
+
+        registerTransport(name, transport) {
+            let transportName = this.__normalizeTransport(name)
+            if (!transportName || transportName === "fetch" || typeof transport !== 'function') return false
+            this.__transports.set(transportName, transport)
+            return true
+        }
+
+        unregisterTransport(name) {
+            let transportName = this.__normalizeTransport(name)
+            if (!transportName) return false
+            return this.__transports.delete(transportName)
         }
 
         __ignore(elt) {
@@ -363,6 +377,16 @@ var htmx = (() => {
             return ctx;
         }
 
+        __resolveTransport(name) {
+            let transportName = this.__normalizeTransport(name)
+            if (!transportName) return
+            return this.__transports.get(transportName)
+        }
+
+        __normalizeTransport(name) {
+            return typeof name === "string" ? name.trim().toLowerCase() : ""
+        }
+
         __buildIdentifier(elt) {
             return `${elt.tagName.toLowerCase()}${elt.id ? '#' + elt.id : ''}`;
         }
@@ -508,6 +532,9 @@ var htmx = (() => {
                     if (!confirmed) return;
                 }
                 
+                if (!ctx.fetch) {
+                    ctx.fetch = this.__resolveTransport(this.__attributeValue(elt, "hx-transport"))
+                }
                 ctx.fetch ||= window.fetch.bind(window)
                 if (!this.__trigger(elt, "htmx:before:request", {ctx})) return;
 

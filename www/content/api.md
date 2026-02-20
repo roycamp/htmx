@@ -331,6 +331,51 @@ htmx.registerExtension("event-logger", {
 });
 ```
 
+### Method - `htmx.registerTransport()` {#registerTransport}
+
+Registers a named request transport that can be selected by [`hx-transport`](@/attributes/hx-transport.md).
+
+##### Parameters
+
+* `name` - transport name (case-insensitive). The name `fetch` is reserved.
+* `transport` - fetch-compatible function: `(url, init) => Response | Promise<Response>`
+
+##### Returns
+
+* `true` if the transport was registered
+* `false` if the name is invalid/reserved or the transport is not a function
+
+##### Example
+
+```js
+htmx.registerTransport("wasm", async (url, init) => {
+  const html = await sendToWasm(url, init);
+  return new Response(html, {
+    status: 200,
+    headers: {"Content-Type": "text/html"}
+  });
+});
+```
+
+### Method - `htmx.unregisterTransport()` {#unregisterTransport}
+
+Unregisters a previously registered transport by name.
+
+##### Parameters
+
+* `name` - transport name (case-insensitive)
+
+##### Returns
+
+* `true` if a transport was removed
+* `false` if no matching transport was registered
+
+##### Example
+
+```js
+htmx.unregisterTransport("wasm");
+```
+
 ## Configuration
 
 ### Property - `htmx.config` {#config}

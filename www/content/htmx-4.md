@@ -148,6 +148,7 @@ major changes between htmx 2.x and htmx 4.x.
 - `hx-method` - specifies HTTP method (use with `hx-action`)
 - `hx-config` - configure request behavior using JSON
 - `hx-status:XXX` - conditional swap behavior based on HTTP status code (e.g., `hx-status:404="none"`)
+- `hx-transport` - declaratively select a registered request transport (or `fetch`)
 - `hx-ignore` - replaces htmx 2.x `hx-disable` for disabling htmx processing
 
 ### Attribute Modifier Syntax

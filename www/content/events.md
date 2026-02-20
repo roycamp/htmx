@@ -140,6 +140,7 @@ document.body.addEventListener('htmx:config:request', function(evt) {
 
 * `detail.ctx` - the request context object containing:
   * `ctx.sourceElement` - the element that triggered the request
+  * `ctx.fetch` - optional fetch-compatible transport override (`(url, init) => Response | Promise<Response>`); if unset, htmx resolves the default transport later
   * `ctx.request` - the request configuration with properties:
     * `action` - the URL
     * `method` - the HTTP method

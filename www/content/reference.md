@@ -51,6 +51,7 @@ All other attributes available in htmx.
 | [`hx-put`](@/attributes/hx-put.md)                 | issues a `PUT` to the specified URL                                                                          |
 | [`hx-replace-url`](@/attributes/hx-replace-url.md) | replace the URL in the browser location bar                                                                  |
 | [`hx-sync`](@/attributes/hx-sync.md)               | control how requests made by different elements are synchronized                                             |
+| [`hx-transport`](@/attributes/hx-transport.md)     | selects a named request transport (registered via `htmx.registerTransport`)                                  |
 | [`hx-validate`](@/attributes/hx-validate.md)       | force elements to validate themselves before a request                                                       |
 | [`hx-vals`](@/attributes/hx-vals.md)               | add values dynamically to the parameters that will be submitted with the request                             |
 
@@ -160,6 +161,8 @@ All other attributes available in htmx.
 | [`htmx.onLoad()`](@/api.md#onLoad)  | Adds a callback handler for the `htmx:after:init` event
 | [`htmx.parseInterval()`](@/api.md#parseInterval)  | Parses an interval declaration into a millisecond value
 | [`htmx.process()`](@/api.md#process)  | Processes the given element and its children, hooking up any htmx behavior
+| [`htmx.registerTransport()`](@/api.md#registerTransport)  | Registers a named request transport
+| [`htmx.unregisterTransport()`](@/api.md#unregisterTransport)  | Unregisters a named request transport
 | [`htmx.swap()`](@/api.md#swap)  | Performs swapping of HTML content
 | [`htmx.takeClass()`](@/api.md#takeClass)  | Takes a class from other elements for the given element
 | [`htmx.timeout()`](@/api.md#)  | Returns a promise that resolves after the specified time
